@@ -2,7 +2,7 @@
 
 Implementaciones de la [Fase 1 — Algoritmos Puros](https://yorche3.github.io/programming_languages/ROADMAP/#fase-1--algoritmos-puros--algorithms-pure-) en **Python**: ordenamientos elementales, estructuras de datos propias, ordenamientos óptimos y distribuidos, y búsqueda.
 
-Los módulos de esta fase trabajan sobre **listas mutables**, que se ordenan **in-place** y devuelven la misma referencia, y no necesitan ningún tipo opcional para el indicador de fallo: una entrada `None` devuelve `None`.
+Los módulos de esta fase trabajan sobre **listas mutables**: unos ordenan **in-place** y devuelven la misma referencia y otros devuelven una lista nueva, y ninguno necesita un tipo opcional para el indicador de fallo: una entrada `None` devuelve `None`.
 
 ---
 
@@ -13,6 +13,7 @@ Los módulos de esta fase trabajan sobre **listas mutables**, que se ordenan **i
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `pytest` | 3 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `pytest` | 4 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `pytest` | 23 | ✅ |
+| [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `pytest` | 6 | ✅ |
 
 ---
 
@@ -43,7 +44,7 @@ algorithms/
 │   ├── tests/
 │   │   └── data_structures_basics_tests.py # 4 tests (Node, LinkedList, Stack, Queue)
 │   └── README.md
-└── data_structures_advanced/        # 07_Data_Structures_Advanced
+├── data_structures_advanced/        # 07_Data_Structures_Advanced
     ├── pyproject.toml               # Librería (PEP 621) + configuración de pytest
     ├── conftest.py                  # sys.path para tests
     ├── .gitignore                   # Ignora artefactos
@@ -58,6 +59,20 @@ algorithms/
     │       └── py.typed             # Marcador PEP 561
     ├── tests/
     │   └── data_structures_advanced_tests.py # 23 tests (TreeNode, BinaryTree, Graph)
+    └── README.md
+└── efficient_sort/                  # 08_Efficient_Sort
+    ├── pyproject.toml               # Librería (PEP 621) + configuración de pytest
+    ├── conftest.py                  # sys.path para tests
+    ├── .python-version              # Fija 3.12
+    ├── .gitignore                   # Ignora artefactos
+    ├── src/
+    │   └── efficient_sort/
+    │       ├── __init__.py          # Exporta quick_sort, merge_sort, heap_sort, red_black_tree_sort
+    │       ├── efficient_sort.py    # Las 4 funciones y los helpers internos
+    │       └── py.typed             # Marcador PEP 561
+    ├── tests/
+    │   └── efficient_sort_tests.py  # 6 grupos parametrizados (93 ejecuciones)
+    ├── uv.lock                      # Lockfile del grupo de desarrollo
     └── README.md
 ```
 
@@ -79,6 +94,7 @@ algorithms/
 | **Indexación** | Directa (`arr[i]`) y sin estructuras auxiliares; las cotas las decide el algoritmo |
 | **API** | Una función por algoritmo, con `arr` como nombre del parámetro (el de la documentación) |
 | **Mutabilidad** | Las listas son mutables → los algoritmos ordenan *in-place* y devuelven la misma lista; los tests pasan una copia por caso |
+| **Variantes** | `quick_sort` y `heap_sort` ordenan *in-place* (devuelven la misma referencia); `merge_sort` y `red_black_tree_sort` devuelven una lista nueva y conservan la entrada intacta |
 | **Naming** | `snake_case` idéntico al de la especificación (`selection_sort`), con el nombre como nombre del test |
 | **Nulabilidad** | `None` es representable: el caso nulo se incluye y devuelve `None` sin lanzar excepciones |
 | **Verificación estática** | `python3 -W error -m py_compile …`; el entorno del repositorio no tiene linters (`ruff`, `flake8`, `pylint`, `mypy`) |
@@ -99,6 +115,10 @@ pytest
 
 # Data Structures Advanced Tests
 cd ../data_structures_advanced
+pytest
+
+# Efficient Sort Tests
+cd ../efficient_sort
 pytest
 ```
 
